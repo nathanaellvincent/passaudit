@@ -1,26 +1,30 @@
-import { Lock, ExternalLink } from "lucide-react";
+import { Terminal, ExternalLink } from "lucide-react";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border/40 bg-bg/60 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-border/60 bg-bg/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/15 text-accent-soft">
-            <Lock size={16} />
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/40 bg-accent/10 text-accent">
+            <Terminal size={15} strokeWidth={2.2} />
           </div>
           <span className="font-mono text-sm font-semibold tracking-tight text-ink">
-            PassAudit
+            passaudit<span className="text-accent">::</span>lab
           </span>
         </div>
-        <a
-          href="https://vincentnathanael.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent-soft"
-        >
-          Vincent Nathanael
-          <ExternalLink size={12} />
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href="https://vincentnathanael.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent"
+          >
+            Vincent Nathanael
+            <ExternalLink size={11} />
+          </a>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

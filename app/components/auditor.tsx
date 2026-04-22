@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   Loader2,
   Info,
+  ArrowRight,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { auditPassword, type AuditResult, type CharClass } from "../lib/audit";
@@ -77,10 +78,10 @@ export function Auditor() {
 
   return (
     <div className="w-full max-w-3xl">
-      <div className="glass rounded-2xl p-5 sm:p-6">
+      <div className="glass rounded-lg p-5 sm:p-6">
         <label
           htmlFor="pw-input"
-          className="font-mono text-xs tracking-wider text-accent-soft uppercase"
+          className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
         >
           Password to audit
         </label>
@@ -94,7 +95,7 @@ export function Auditor() {
             autoCorrect="off"
             spellCheck={false}
             placeholder="Type anything. It never leaves your browser."
-            className="w-full rounded-xl border border-border bg-bg-soft/60 px-4 py-3 pr-12 font-mono text-sm text-ink placeholder:text-ink-dim focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-md border border-border bg-bg-soft/70 px-4 py-3 pr-12 font-mono text-sm text-ink placeholder:text-ink-dim focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20"
           />
           <button
             type="button"
@@ -136,13 +137,13 @@ function StrengthMeter({ audit }: { audit: AuditResult | null }) {
   return (
     <div className="mt-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] tracking-wider text-ink-dim uppercase">
+        <span className="font-mono text-[11px] tracking-[0.2em] text-ink-dim uppercase">
           Strength
         </span>
         {audit && (
           <span
             className={clsx(
-              "font-mono text-xs font-semibold",
+              "font-mono text-xs font-semibold uppercase tracking-wider",
               SCORE_TEXT[audit.score],
             )}
           >
@@ -155,7 +156,7 @@ function StrengthMeter({ audit }: { audit: AuditResult | null }) {
           <div
             key={i}
             className={clsx(
-              "h-1.5 flex-1 rounded-full transition-colors",
+              "h-1.5 flex-1 rounded-sm transition-colors",
               score >= i && audit ? SCORE_COLOR[audit.score] : "bg-bg-soft/80",
             )}
           />
@@ -175,15 +176,15 @@ function CharClassRow({ audit }: { audit: AuditResult | null }) {
           <div
             key={c}
             className={clsx(
-              "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors",
+              "flex items-center gap-2 rounded-md border px-3 py-2 text-xs transition-colors",
               active
-                ? "border-accent/40 bg-accent/5 text-accent-soft"
+                ? "border-accent/50 bg-accent/10 text-accent"
                 : "border-border bg-bg-soft/40 text-ink-dim",
             )}
             title={CLASS_LABEL[c].full}
           >
             {active ? (
-              <Check size={12} className="text-accent-soft" />
+              <Check size={12} className="text-accent" />
             ) : (
               <X size={12} className="text-ink-dim" />
             )}
@@ -197,7 +198,7 @@ function CharClassRow({ audit }: { audit: AuditResult | null }) {
 
 function StatsGrid({ audit }: { audit: AuditResult }) {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-border bg-bg-soft/40 p-4 sm:grid-cols-4">
+    <div className="mt-5 grid grid-cols-2 gap-3 rounded-md border border-border bg-bg-soft/40 p-4 sm:grid-cols-4">
       <Stat label="Length" value={`${audit.length}`} />
       <Stat
         label="Entropy"
@@ -216,7 +217,7 @@ function StatsGrid({ audit }: { audit: AuditResult }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="font-mono text-[10px] tracking-wider text-ink-dim uppercase">
+      <p className="font-mono text-[10px] tracking-[0.2em] text-ink-dim uppercase">
         {label}
       </p>
       <p className="mt-0.5 font-mono text-sm text-ink">{value}</p>
@@ -227,10 +228,10 @@ function Stat({ label, value }: { label: string; value: string }) {
 function CrackTime({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="font-mono text-[10px] tracking-wider text-ink-dim uppercase">
+      <p className="font-mono text-[10px] tracking-[0.2em] text-ink-dim uppercase">
         {label}
       </p>
-      <p className="mt-0.5 text-sm text-ink">{value}</p>
+      <p className="mt-0.5 font-mono text-sm text-ink">{value}</p>
     </div>
   );
 }
@@ -240,9 +241,9 @@ function Callout({ tone, text }: { tone: "warn" | "info"; text: string }) {
   return (
     <div
       className={clsx(
-        "fade-up mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-relaxed",
+        "fade-up mt-3 flex items-start gap-2 rounded-md border px-3 py-2 text-xs leading-relaxed",
         tone === "warn"
-          ? "border-[color:var(--color-warn)]/30 bg-[color:var(--color-warn)]/5 text-[color:var(--color-warn)]"
+          ? "border-[color:var(--color-warn)]/40 bg-[color:var(--color-warn)]/5 text-[color:var(--color-warn)]"
           : "border-border bg-bg-soft/40 text-ink-muted",
       )}
     >
@@ -264,10 +265,10 @@ function BreachPanel({
   onCheck: () => void;
 }) {
   return (
-    <div className="mt-5 rounded-xl border border-border bg-bg-soft/40 p-4">
+    <div className="mt-5 rounded-md border border-border bg-bg-soft/40 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-md">
-          <p className="font-mono text-xs tracking-wider text-accent-soft uppercase">
+          <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
             Breach check
           </p>
           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
@@ -281,9 +282,9 @@ function BreachPanel({
           onClick={onCheck}
           disabled={!enabled || loading}
           className={clsx(
-            "inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs tracking-wider uppercase transition-colors",
+            "inline-flex items-center gap-2 rounded-md px-4 py-2 font-mono text-xs tracking-[0.15em] uppercase transition-colors",
             enabled && !loading
-              ? "bg-accent text-white hover:bg-accent-glow"
+              ? "bg-accent text-[#020617] hover:bg-accent-glow"
               : "cursor-not-allowed bg-surface text-ink-dim",
           )}
         >
@@ -294,8 +295,8 @@ function BreachPanel({
             </>
           ) : (
             <>
-              <ShieldCheck size={14} />
               Check HIBP
+              <ArrowRight size={14} />
             </>
           )}
         </button>
@@ -304,17 +305,17 @@ function BreachPanel({
       {breach && (
         <div className="fade-up mt-4">
           {!breach.ok ? (
-            <div className="rounded-lg border border-[color:var(--color-warn)]/30 bg-[color:var(--color-warn)]/5 px-3 py-2 text-xs text-[color:var(--color-warn)]">
+            <div className="rounded-md border border-[color:var(--color-warn)]/40 bg-[color:var(--color-warn)]/5 px-3 py-2 text-xs text-[color:var(--color-warn)]">
               {breach.error}
             </div>
           ) : breach.count === 0 ? (
-            <div className="flex items-start gap-3 rounded-lg border border-[color:var(--color-strong)]/30 bg-[color:var(--color-strong)]/5 px-3 py-3">
+            <div className="flex items-start gap-3 rounded-md border border-[color:var(--color-strong)]/40 bg-[color:var(--color-strong)]/5 px-3 py-3">
               <ShieldCheck
                 size={18}
                 className="mt-0.5 text-[color:var(--color-strong)]"
               />
               <div>
-                <p className="text-sm font-semibold text-[color:var(--color-strong)]">
+                <p className="font-mono text-sm font-semibold text-[color:var(--color-strong)]">
                   Not seen in any known breach.
                 </p>
                 <p className="mt-0.5 text-xs text-ink-muted">
@@ -325,13 +326,13 @@ function BreachPanel({
               </div>
             </div>
           ) : (
-            <div className="flex items-start gap-3 rounded-lg border border-[color:var(--color-danger)]/30 bg-[color:var(--color-danger)]/5 px-3 py-3">
+            <div className="flex items-start gap-3 rounded-md border border-[color:var(--color-danger)]/40 bg-[color:var(--color-danger)]/5 px-3 py-3">
               <ShieldAlert
                 size={18}
                 className="mt-0.5 text-[color:var(--color-danger)]"
               />
               <div>
-                <p className="text-sm font-semibold text-[color:var(--color-danger)]">
+                <p className="font-mono text-sm font-semibold text-[color:var(--color-danger)]">
                   Seen in {breach.count.toLocaleString()} breach
                   {breach.count === 1 ? "" : "es"}.
                 </p>

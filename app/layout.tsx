@@ -39,14 +39,22 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs synchronously in <head> before any paint — prevents flash-of-wrong-theme
+// when a returning user has toggled to light mode. Dark is always the default.
+const themeInitScript = `(function(){try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen bg-bg text-ink">
         <AnimatedBackground />
         {children}
